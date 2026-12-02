@@ -1,8 +1,8 @@
 # Neural eDSL
 
-A neuro-symbolic research prototype for learned mappings from continuous features into executable symbolic descriptions. Experiments examine semantic accuracy, role binding and compositional generalization. Extending this approach to grounded relational decoding from neural recordings remains an open research direction.
+Faithful translation from continuous measurements to typed, auditable computation: testing when continuous-to-symbolic interfaces preserve relational structure versus silently discarding distinctions while still emitting syntactically valid programs.
 
-The research question is whether neural-derived structure can be translated into claims another system can inspect and use. This work began as the learned decoder within NISP, a robot-decision prototype. Developing that component exposed the distinction between producing a valid expression and establishing that it faithfully describes its input.
+Translating high-dimensional continuous sensor or model representations into discrete symbolic claims exposes a sharp failure mode: a readout can pass syntax and type checks while pooling or scalar parameterization has already destroyed the relational distinctions a downstream computation requires. Neural eDSL separates learned field grounding from typed symbolic execution (**136/136** held-out categorical scene programs vs. **64/136** ordinal; **81** exact role-pooling collision pairs). Grounded relational decoding directly from raw neural recordings remains a separate open question beyond the controlled benchmarks packaged here.
 
 The scene experiments combine supervised prediction with symbolic execution: models learn object properties from features, a compiler builds typed descriptions, and an interpreter answers queries about them. With object roles supplied, we test whether properties and their combinations survive translation:
 
