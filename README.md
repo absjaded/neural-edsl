@@ -1,8 +1,8 @@
 # Neural eDSL
 
-Faithful translation from continuous measurements to typed, auditable computation: testing when continuous-to-symbolic interfaces preserve relational structure versus silently discarding distinctions while still emitting syntactically valid programs.
+Translating continuous neural or visual representations into discrete symbolic programs exposes a quiet failure mode: an interface can pass every syntax and type check while pooling or scalar parameterization has already destroyed object roles and relational distinctions.
 
-Translating high-dimensional continuous sensor or model representations into discrete symbolic claims exposes a sharp failure mode: a readout can pass syntax and type checks while pooling or scalar parameterization has already destroyed the relational distinctions a downstream computation requires. Neural eDSL separates learned field grounding from typed symbolic execution (**136/136** held-out categorical scene programs vs. **64/136** ordinal; **81** exact role-pooling collision pairs). Grounded relational decoding directly from raw neural recordings remains a separate open question beyond the controlled benchmarks packaged here.
+This repository separates learned field prediction from typed program compilation and execution so those losses can be measured directly — shifting held-out execution accuracy from **64/136** (ordinal) to **136/136** (categorical) on identical frozen vision features, and constructing **81** exact role-pooling collision pairs alongside **324** exhaustive language round trips. Grounded relational decoding directly from raw neural recordings remains a separate open problem beyond the controlled benchmarks packaged here.
 
 The scene experiments combine supervised prediction with symbolic execution: models learn object properties from features, a compiler builds typed descriptions, and an interpreter answers queries about them. With object roles supplied, we test whether properties and their combinations survive translation:
 
@@ -11,7 +11,7 @@ x\xrightarrow{f_\theta}\widehat{s}\xrightarrow{C}P,
 \qquad \mathrm{execute}(P,q)=a.
 $$
 
-This v0 contains a recovered mixed-source proxy task with a new lightweight readout, plus two separate scene-language demonstrations: controlled feature mixing and frozen DINOv2 object features. The proxy corpus combines cached TRIBE-derived video features with synthetic robot-fixture inputs. Normal inference uses NumPy; fitted parameters and example inputs are included. Full integration of the learned decoder into NISP remains unfinished.
+The package includes a mixed-source four-expression proxy benchmark (cached TRIBE-derived video features and synthetic robot fixtures) plus two standalone scene-language benchmarks using controlled feature mixing and frozen DINOv2 object features. Inference runs on NumPy with fitted parameters and example inputs included; end-to-end integration with a downstream robotic arbitration policy remains outside this package.
 
 ## Run
 
